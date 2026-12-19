@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --color-brand-600: #0f4c81;
+  --color-brand-400: #38bdf8;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scientific KaTeX typography — crisp, generous sizing that never shrinks inside small cards */
+.katex-inline .katex {
+  font-size: 1.06em;
+  line-height: 1.2;
+}
+
+.katex-block-frame .katex-display {
+  font-size: clamp(1rem, 1.3vw, 1.22rem);
+  margin: 0 !important;
+  padding: 0.35rem 0.25rem;
+  line-height: 1.65;
+  overflow: visible;
+}
+
+@media (max-width: 640px) {
+  .katex-block-frame .katex-display {
+    font-size: 0.9rem;
+  }
+}
+
+.katex-block-frame .katex {
+  color: #0f172a;
+}
+
+.dark .katex-block-frame .katex {
+  color: #f1f5f9;
+}
+
+.katex-display {
+  margin: 0.3rem 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.katex-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+.dark .katex-scroll {
+  scrollbar-color: #334155 transparent;
+}
+.katex-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+.katex-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.katex-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+.dark .katex-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+main { overflow-wrap: anywhere; }
+main :where(.grid > *, .flex > *, article, section, fieldset) { min-width: 0; }
+main :where(pre, .katex-display, .plot-container) { max-width: 100%; overflow-x: auto; }
+main input { max-width: 100%; min-width: 0; }
+
+/* Comfortable range slider accent */
+input[type="range"] {
+  accent-color: #0f4c81;
+}
+.dark input[type="range"] {
+  accent-color: #38bdf8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.lesson-nav {
+  scrollbar-gutter: stable both-edges;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.lesson-nav:is(:hover, :focus-within) { scrollbar-color: #94a3b8 transparent; }
+.lesson-nav::-webkit-scrollbar { width: 5px; }
+.lesson-nav:is(:hover, :focus-within)::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 1rem;
+}

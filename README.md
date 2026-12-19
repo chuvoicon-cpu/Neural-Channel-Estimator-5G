@@ -24,6 +24,17 @@ Open [5G Channel Lab](http://localhost:8000/). The demo starts at 8 dB. Choose
 
 The research pipeline below covers retraining and regenerating artifacts.
 
+### Interactive Learning Lab (22 chapters)
+
+For a step-by-step Vietnamese textbook and interactive visualizers (waves, I/Q, OFDM, LS/LMMSE, real ONNX CNN/Transformer weights, MIMO, O-RAN rollback policies, and Experiment Playground), run the Learning Lab on port `8001` — see [`learning_lab/README.md`](learning_lab/README.md):
+
+```bash
+cd learning_lab/frontend && npm ci && npm run build && cd ../..
+.venv/bin/python -m uvicorn learning_lab.backend.app:app --host 127.0.0.1 --port 8001
+```
+
+Open [Interactive Learning Lab](http://127.0.0.1:8001/).
+
 ---
 
 ## At a glance

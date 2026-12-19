@@ -24,6 +24,17 @@ Mở [tài liệu API](http://localhost:8000/docs) để thử các endpoint.
 
 Phần thiết lập nghiên cứu bên dưới hướng dẫn huấn luyện và tạo lại artifact.
 
+### Interactive Learning Lab (22 bài học tương tác)
+
+Để học chi tiết từ con số 0 đến nâng cao (sóng, số phức I/Q, OFDM, LS/LMMSE, trọng số ONNX thật của CNN/Transformer, MIMO, chính sách rollback O-RAN và Experiment Playground), xem hướng dẫn đầy đủ tại [`learning_lab/README.md`](learning_lab/README.md) và khởi chạy ở cổng `8001`:
+
+```bash
+cd learning_lab/frontend && npm ci && npm run build && cd ../..
+.venv/bin/python -m uvicorn learning_lab.backend.app:app --host 127.0.0.1 --port 8001
+```
+
+Mở [Interactive Learning Lab](http://127.0.0.1:8001/).
+
 ---
 
 ## Tóm tắt nhanh
